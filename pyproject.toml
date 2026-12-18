@@ -25,6 +25,7 @@ classifiers = [
 Homepage = "https://github.com/gojiplus/sharepack"
 Repository = "https://github.com/gojiplus/sharepack"
 Documentation = "https://gojiplus.github.io/sharepack/"
+Issues = "https://github.com/gojiplus/sharepack/issues"
 
 [project.scripts]
 sharepack = "sharepack.cli:main"
