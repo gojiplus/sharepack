@@ -1,4 +1,6 @@
+<!-- py-canon:title:start -->
 # sharepack: your Python web app in a single HTML file
+<!-- py-canon:title:end -->
 
 [![PyPI](https://img.shields.io/pypi/v/sharepack)](https://pypi.org/project/sharepack/)
 [![CI](https://github.com/gojiplus/sharepack/actions/workflows/ci.yml/badge.svg)](https://github.com/gojiplus/sharepack/actions/workflows/ci.yml)
