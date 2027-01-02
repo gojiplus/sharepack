@@ -4,12 +4,15 @@ Each adapter knows how to detect a framework and supply the template
 context that boots it inside Pyodide.
 """
 
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 from ..errors import DetectionError
 from .django import DjangoAdapter
 from .fastapi import FastAPIAdapter
 from .flask import FlaskAdapter
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 AnyAdapter = DjangoAdapter | FlaskAdapter | FastAPIAdapter
 

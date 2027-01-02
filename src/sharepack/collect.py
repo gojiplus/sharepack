@@ -1,10 +1,13 @@
 """Walk a project directory, collect files, scrub secrets."""
 
 import re
-from collections.abc import Sequence
 from dataclasses import dataclass, field
 from fnmatch import fnmatch
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 SKIP_DIRS = {
     "__pycache__",
