@@ -2,8 +2,7 @@
 
 import json
 import re
-from pathlib import Path
-from typing import ClassVar
+from typing import TYPE_CHECKING, ClassVar
 
 from ._shared import (
     ENVELOPE_PY,
@@ -12,6 +11,9 @@ from ._shared import (
     find_db_files,
     requirements_warnings,
 )
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 # The ceiling exists because Pyodide 0.26.4 ships pydantic 2.7.0 as a
 # built package and fastapi >= 0.116 requires pydantic >= 2.9. Raising
@@ -193,7 +195,7 @@ class FastAPIAdapter:
         files: dict[str, bytes],
         settings_module: str | None = None,
         app_spec: str | None = None,
-    ) -> "FastAPIAdapter | None":
+    ) -> FastAPIAdapter | None:
         """Recognize a FastAPI project from its collected files.
 
         Args:

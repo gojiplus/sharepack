@@ -7,10 +7,13 @@ with the same preamble the boot scripts give it.
 import base64
 import json
 import mimetypes
-from pathlib import Path
 from types import SimpleNamespace
+from typing import TYPE_CHECKING
 
 from sharepack.adapters._shared import ENVELOPE_PY, STATIC_PY
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def _boot(find_static=None) -> dict:

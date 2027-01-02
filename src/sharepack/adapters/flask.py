@@ -2,10 +2,12 @@
 
 import json
 import re
-from pathlib import Path
-from typing import ClassVar
+from typing import TYPE_CHECKING, ClassVar
 
 from ._shared import ENVELOPE_PY, UNPACK_PY, find_db_files, requirements_warnings
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 FLASK_PIN = "flask>=3,<4"
 ENTRY_MODULES = ("app.py", "main.py", "wsgi.py", "application.py", "run.py")
@@ -93,7 +95,7 @@ class FlaskAdapter:
         files: dict[str, bytes],
         settings_module: str | None = None,
         app_spec: str | None = None,
-    ) -> "FlaskAdapter | None":
+    ) -> FlaskAdapter | None:
         """Recognize a Flask project from its collected files.
 
         Args:

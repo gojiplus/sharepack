@@ -2,14 +2,17 @@
 
 import base64
 import json
-from collections.abc import Sequence
 from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from .adapters import detect
 from .collect import CollectionResult, SkippedFile, collect
 from .errors import ProjectError
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 PYODIDE_VERSION = "0.26.4"
 SIZE_WARN_BYTES = 20_000_000
